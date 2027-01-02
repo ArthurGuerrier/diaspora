@@ -39,12 +39,9 @@
 
     {{#if loggedIn}}
       <div class="info">
-        <a href="#" class="like" rel='nofollow'>
-          {{~#if userLike~}}
-            {{~t "stream.unlike"~}}
-          {{~else~}}
-            {{~t "stream.like"~}}
-          {{~/if~}}
+        <a href="#" class="like{{#if userLike}} liked{{/if}}" rel="nofollow" title="{{#if userLike}}{{t "stream.unlike"}}{{else}}{{t "stream.like"}}{{/if}}">
+          <i class="entypo-heart"></i>
+          <span class="like-count">{{likesCount}}</span>
         </a>
       </div>
     {{/if}}

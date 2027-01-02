@@ -14,7 +14,9 @@ app.views.Comment = app.views.Content.extend({
     return _.extend({}, app.views.Content.prototype.events, {
       "click .comment_delete": "destroyModel",
       "click .comment_report": "report",
-      "click .like": "toggleLike"
+      "click .like": "toggleLike",
+      "mouseenter .like": "showLikesWho",
+      "mouseleave .like": "hideLikesWho"
     });
   },
 
@@ -28,7 +30,7 @@ app.views.Comment = app.views.Content.extend({
     return _.extend(this.defaultPresenter(), {
       canRemove: this.canRemove(),
       text: app.helpers.textFormatter(this.model.get("text"), this.model.get("mentioned_people")),
-      likesCount: this.model.attributes.likesCount,
+      likesCount: this.model.interactions.likesCount(),
       userLike: this.model.interactions.userLike()
     });
   },
@@ -48,6 +50,25 @@ app.views.Comment = app.views.Content.extend({
   toggleLike: function(evt) {
     if (evt) { evt.preventDefault(); }
     this.model.interactions.toggleLike();
+  },
+
+  showLikesWho: function(evt) {
+    if (evt) { evt.preventDefault(); }
+    this.likesWhoView().show();
+  },
+
+  hideLikesWho: function() {
+    this.likesWhoView().scheduleClose();
+  },
+
+  likesWhoView: function() {
+    if (!this._likesWho) {
+      this._likesWho = new app.views.LikesWho({
+        interactions: this.model.interactions,
+        anchor: _.bind(function() { return this.$(".like"); }, this)
+      });
+    }
+    return this._likesWho;
   },
 
   likesInfoView: function() {

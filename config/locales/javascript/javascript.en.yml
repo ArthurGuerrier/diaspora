@@ -272,6 +272,10 @@ en:
       via: "via <%= provider %>"
       no_posts_yet: "There are no posts to display here yet."
 
+      likes_who:
+        loading: "Loading…"
+        empty: "No likes yet"
+
       likes:
         zero: "<%= count %> Likes"
         one: "<%= count %> Like"

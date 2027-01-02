@@ -255,6 +255,9 @@ fr:
       permalink: Lien permanent
       via: via <%= provider %>
       no_posts_yet: Il n’y a aucun message à afficher pour le moment.
+      likes_who:
+        loading: Chargement…
+        empty: Personne n’a encore aimé
       likes:
         zero: "<%= count %> J'aime"
         one: "<%= count %> J'aime"

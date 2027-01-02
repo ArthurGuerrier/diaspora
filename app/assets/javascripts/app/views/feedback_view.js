@@ -7,6 +7,8 @@ app.views.Feedback = app.views.Base.extend({
 
   events: {
     "click .like" : "toggleLike",
+    "mouseenter .like": "showLikesWho",
+    "mouseleave .like": "hideLikesWho",
     "click .reshare" : "resharePost",
   },
 
@@ -33,6 +35,25 @@ app.views.Feedback = app.views.Base.extend({
   toggleLike: function(evt) {
     if(evt) { evt.preventDefault(); }
     this.model.interactions.toggleLike();
+  },
+
+  showLikesWho: function(evt) {
+    if(evt) { evt.preventDefault(); }
+    this.likesWhoView().show();
+  },
+
+  hideLikesWho: function() {
+    this.likesWhoView().scheduleClose();
+  },
+
+  likesWhoView: function() {
+    if(!this._likesWho) {
+      this._likesWho = new app.views.LikesWho({
+        interactions: this.model.interactions,
+        anchor: _.bind(function() { return this.$(".like"); }, this)
+      });
+    }
+    return this._likesWho;
   },
 
   resharePost : function(evt) {

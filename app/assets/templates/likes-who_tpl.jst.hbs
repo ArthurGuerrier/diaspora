@@ -1,0 +1,18 @@
+{{#if loading}}
+  <div class="likes-who-loading">{{t "stream.likes_who.loading"}}</div>
+{{else}}
+  {{#if likes.length}}
+    <ul class="likes-who-list">
+      {{#each likes}}
+        <li>
+          {{#linkToAuthor author}}
+            {{{personImage this "small" "micro"}}}
+            <span class="likes-who-name">{{name}}</span>
+          {{/linkToAuthor}}
+        </li>
+      {{/each}}
+    </ul>
+  {{else}}
+    <div class="likes-who-empty">{{t "stream.likes_who.empty"}}</div>
+  {{/if}}
+{{/if}}
